@@ -1,9 +1,10 @@
+import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import AppChrome from "@/components/AppChrome";
 import { StoreProvider } from "@/components/StoreProvider";
 import "./globals.css";
 
-export const metadata = {
+export const metadata: Metadata = {
   metadataBase: new URL(
     process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000",
   ),
@@ -29,7 +30,7 @@ export const metadata = {
   },
 };
 
-export const viewport = {
+export const viewport: Viewport = {
   themeColor: "#070707",
   width: "device-width",
   initialScale: 1,
