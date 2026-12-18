@@ -10,6 +10,7 @@ import {
   SparkleIcon,
 } from "./icons";
 import Logo from "./Logo";
+import { STORE } from "@/lib/config";
 
 interface UiMessage {
   id: number;
@@ -42,9 +43,6 @@ export default function SupportWidget() {
   const [input, setInput] = useState("");
   const [sending, setSending] = useState(false);
   const [typing, setTyping] = useState(false);
-  const [handoffMode, setHandoffMode] = useState(false);
-  const [handoffName, setHandoffName] = useState("");
-  const [handoffEmail, setHandoffEmail] = useState("");
   const [error, setError] = useState<string | null>(null);
 
   const visitorIdRef = useRef("");
@@ -142,7 +140,7 @@ export default function SupportWidget() {
   useEffect(() => {
     const el = listRef.current;
     if (el) el.scrollTop = el.scrollHeight;
-  }, [messages, typing, open, handoffMode]);
+  }, [messages, typing, open]);
 
   const refresh = useCallback(async () => {
     const vid = visitorIdRef.current;
@@ -164,7 +162,6 @@ export default function SupportWidget() {
     setError(null);
     setInput("");
     setSending(true);
-    setHandoffMode(false);
     const tempId = -Date.now();
     setMessages((prev) => [
       ...prev,
@@ -198,35 +195,6 @@ export default function SupportWidget() {
   const submitInput = (e: FormEvent) => {
     e.preventDefault();
     void sendMessage();
-  };
-
-  const submitHandoff = async (e: FormEvent) => {
-    e.preventDefault();
-    const vid = visitorIdRef.current;
-    if (!vid || sending) return;
-    setSending(true);
-    setError(null);
-    try {
-      const res = await fetch("/api/chat", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          action: "handoff",
-          visitorId: vid,
-          name: handoffName.trim(),
-          email: handoffEmail.trim(),
-        }),
-      });
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.error || "Could not connect you.");
-      setSession(data.session);
-      storeMessages(data.messages || []);
-      setHandoffMode(false);
-    } catch (err) {
-      setError(err instanceof Error ? err.message : "Could not connect you.");
-    } finally {
-      setSending(false);
-    }
   };
 
   const renderBody = (body: string): ReactNode[] => {
@@ -373,7 +341,7 @@ export default function SupportWidget() {
             )}
           </div>
 
-          {status === "bot" && !handoffMode && !loading && (
+          {status === "bot" && !loading && (
             <div className="chat-chips" aria-label="Quick questions">
               {CHIPS.map((chip) => (
                 <button
@@ -388,61 +356,18 @@ export default function SupportWidget() {
             </div>
           )}
 
-          {handoffMode ? (
-            <form className="chat-handoff" onSubmit={submitHandoff}>
-              <div className="chat-handoff-head">
-                <strong>Connect with a stylist</strong>
-                <p>Share your details so our team can help you personally.</p>
-              </div>
-              <input
-                type="text"
-                value={handoffName}
-                onChange={(e) => setHandoffName(e.target.value)}
-                placeholder="Your name"
-                aria-label="Your name"
-                maxLength={80}
-              />
-              <input
-                type="email"
-                value={handoffEmail}
-                onChange={(e) => setHandoffEmail(e.target.value)}
-                placeholder="Email address (optional)"
-                aria-label="Email address"
-                maxLength={140}
-              />
-              <div className="chat-handoff-actions">
-                <button
-                  type="button"
-                  className="btn btn--ghost btn--sm"
-                  onClick={() => setHandoffMode(false)}
-                >
-                  Back
-                </button>
-                <button
-                  type="submit"
-                  className="btn btn--gold btn--sm"
-                  disabled={sending}
-                >
-                  {sending ? "Connecting…" : "Connect me"} <ArrowRightIcon size={15} />
-                </button>
-              </div>
-            </form>
-          ) : (
-            <div className="chat-foot">
+          <div className="chat-foot">
               {status === "bot" && (
-                <button
-                  type="button"
+                <a
                   className="chat-human-link"
-                  onClick={() => {
-                    setHandoffMode(true);
-                    setHandoffName(session?.name || "");
-                    setHandoffEmail(session?.email || "");
-                  }}
+                  href={STORE.whatsapp}
+                  target="_blank"
+                  rel="noopener noreferrer"
                 >
                   <span className="chat-human-dot" />
                   Talk to a person
                   <ArrowRightIcon size={13} />
-                </button>
+                </a>
               )}
               {status === "waiting" && (
                 <div className="chat-queue-note">
@@ -480,10 +405,9 @@ export default function SupportWidget() {
                 </button>
               </form>
               <p className="chat-privacy">
-                Quick answers by our assistant. A human joins when you ask.
+                Quick answers by our assistant. For personal help, continue on WhatsApp.
               </p>
             </div>
-          )}
         </section>
       )}
     </>

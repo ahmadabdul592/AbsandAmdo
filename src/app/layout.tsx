@@ -2,7 +2,16 @@ import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import AppChrome from "@/components/AppChrome";
 import { StoreProvider } from "@/components/StoreProvider";
+// @ts-ignore Next.js handles CSS imports during compilation.
 import "./globals.css";
+
+declare global {
+  namespace JSX {
+    interface IntrinsicElements {
+      [elementName: string]: any;
+    }
+  }
+}
 
 export const metadata: Metadata = {
   metadataBase: new URL(
@@ -48,9 +57,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         />
       </head>
       <body>
-        <StoreProvider>
-          <AppChrome>{children}</AppChrome>
-        </StoreProvider>
+        <StoreProvider children={<AppChrome children={children} />} />
       </body>
     </html>
   );

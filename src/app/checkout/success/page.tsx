@@ -11,6 +11,7 @@ import {
   retrieveStripeSession,
   stripeEnabled,
 } from "@/lib/stripe";
+import { STORE } from "@/lib/config";
 import type { OrderWithItems } from "@/lib/types";
 import { formatDate, formatMoney, orderStatusLabel } from "@/lib/utils";
 
@@ -231,7 +232,7 @@ export default async function SuccessPage({
 
             <p className="success-help">
               Need to change something? Use the chat button or email{" "}
-              <a href="mailto:concierge@absandamdo.co.uk">concierge@absandamdo.co.uk</a>{" "}
+              <a href={`mailto:${STORE.email}`}>{STORE.email}</a>{" "}
               with your order number.
             </p>
           </div>

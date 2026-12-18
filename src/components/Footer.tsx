@@ -2,6 +2,7 @@ import Link from "next/link";
 import { STORE } from "@/lib/config";
 import {
   ArrowRightIcon,
+  InstagramIcon,
   MailIcon,
   MapPinIcon,
   PhoneIcon,
@@ -30,6 +31,12 @@ export default function Footer() {
               </li>
               <li>
                 <PhoneIcon size={16} /> <a href={`tel:${STORE.phone.replace(/\s/g, "")}`}>{STORE.phone}</a>
+              </li>
+              <li>
+                <InstagramIcon size={16} />
+                <a href={STORE.instagram} target="_blank" rel="noopener noreferrer">
+                  @absandamdolondon
+                </a>
               </li>
             </ul>
           </div>

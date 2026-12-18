@@ -1,4 +1,5 @@
 import { getCoupons, getAllProducts } from "./db";
+import { STORE } from "./config";
 import type { Product } from "./types";
 import { formatMoney } from "./utils";
 
@@ -206,7 +207,7 @@ export function generateBotReply(input: string): BotResult {
   if (/\b(deliver|delivery|shipping|ship|postage|courier|arrive|international|abroad|europe|uae|saudi|usa|worldwide)\b/i.test(t)) {
     return {
       reply:
-        "Delivery options:\n• Standard UK — £4.95, 2–4 working days. Free on standard UK delivery when your order is £150 or more.\n• Express UK — £9.95, next working day for orders placed before 2pm.\n\nWe currently ship within the United Kingdom. For international orders, email concierge@absandamdo.co.uk and our team will arrange a quote.\n\nAll orders are packed in signature ABS & AMDO gift packaging. You can follow your order on our Track Order page.",
+        `Delivery options:\n• Standard UK — £4.95, 2–4 working days. Free on standard UK delivery when your order is £150 or more.\n• Express UK — £9.95, next working day for orders placed before 2pm.\n\nWe currently ship within the United Kingdom. For international orders, email ${STORE.email} and our team will arrange a quote.\n\nAll orders are packed in signature ABS & AMDO gift packaging. You can follow your order on our Track Order page.`,
       suggestHandoff: false,
     };
   }
@@ -215,7 +216,7 @@ export function generateBotReply(input: string): BotResult {
   if (/\b(return|refund|exchange|send back|money back|faulty|damaged)\b/i.test(t)) {
     return {
       reply:
-        "We accept returns within 14 days of delivery on unworn jallabiyas with tags attached and in original packaging. For hygiene reasons, perfumes can only be returned if the outer cellophane is still sealed. Sale items are final sale.\n\nStart a return by emailing concierge@absandamdo.co.uk with your order number. Refunds are issued to the original payment method within 5–7 working days of us receiving the item. Faulty or damaged items are replaced at no cost — just send us a photo.",
+        `We accept returns within 14 days of delivery on unworn jallabiyas with tags attached and in original packaging. For hygiene reasons, perfumes can only be returned if the outer cellophane is still sealed. Sale items are final sale.\n\nStart a return by emailing ${STORE.email} with your order number. Refunds are issued to the original payment method within 5–7 working days of us receiving the item. Faulty or damaged items are replaced at no cost — just send us a photo.`,
       suggestHandoff: false,
     };
   }
@@ -253,7 +254,7 @@ export function generateBotReply(input: string): BotResult {
   if (/\b(contact|email|phone|call|whatsapp|hours|open|location|address|where are you|shop)\b/i.test(t)) {
     return {
       reply:
-        "Our concierge team is here Monday–Saturday, 9:00–18:00 GMT.\n• Email: concierge@absandamdo.co.uk\n• Phone: +44 (0)20 7946 0826\n• Studio: Mayfair, London\n\nYou can also use our Contact page at /info/contact or ask to talk to a person here in chat.",
+        `Our concierge team is here Monday–Saturday, 9:00–18:00 GMT.\n• Email: ${STORE.email}\n• Phone: ${STORE.phone}\n• Studio: ${STORE.address}\n\nYou can also use our Contact page at /info/contact or ask to talk to a person here in chat.`,
       suggestHandoff: false,
     };
   }
@@ -262,7 +263,7 @@ export function generateBotReply(input: string): BotResult {
   if (/\b(wholesale|bulk|bridal|wedding party|bridesmaid|large order|styling|personal shopper)\b/i.test(t)) {
     return {
       reply:
-        "We would love to help with bridal parties, special occasions and bulk orders. Our stylists can suggest coordinating jallabiyas, sizes and gift sets, and arrange express delivery for your date. Tap “Talk to a person” below and share a few details — or email concierge@absandamdo.co.uk.",
+        `We would love to help with bridal parties, special occasions and bulk orders. Our stylists can suggest coordinating jallabiyas, sizes and gift sets, and arrange express delivery for your date. Tap “Talk to a person” below to continue on WhatsApp — or email ${STORE.email}.`,
       suggestHandoff: true,
     };
   }

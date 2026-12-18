@@ -106,7 +106,7 @@ export const INFO_PAGES: InfoPage[] = [
       {
         heading: "International orders",
         paragraphs: [
-          "We currently ship within the United Kingdom through the website. For delivery to the UAE, Saudi Arabia, Europe or elsewhere, email concierge@absandamdo.co.uk with the items you would like and your address, and our team will arrange a tracked quote.",
+          `We currently ship within the United Kingdom through the website. For delivery to the UAE, Saudi Arabia, Europe or elsewhere, email ${STORE.email} with the items you would like and your address, and our team will arrange a tracked quote.`,
         ],
       },
     ],
@@ -128,7 +128,7 @@ export const INFO_PAGES: InfoPage[] = [
       {
         heading: "How to start a return",
         bullets: [
-          "Email concierge@absandamdo.co.uk with your order number and the item you wish to return.",
+          `Email ${STORE.email} with your order number and the item you wish to return.`,
           "Our team will send you return instructions and the returns address.",
           "Send the item back using a tracked service and keep your proof of postage.",
           "Once we receive and check the item, we will confirm your refund or exchange by email.",
@@ -172,7 +172,7 @@ export const INFO_PAGES: InfoPage[] = [
       {
         heading: "Need help choosing?",
         paragraphs: [
-          "Open the chat widget and ask our concierge, or email concierge@absandamdo.co.uk with your usual UK size and the style you are considering. We are happy to advise before you order.",
+          `Open the chat widget and ask our concierge, or email ${STORE.email} with your usual UK size and the style you are considering. We are happy to advise before you order.`,
         ],
       },
     ],
@@ -211,15 +211,15 @@ export const INFO_PAGES: InfoPage[] = [
       },
       {
         q: "What is your returns policy?",
-        a: "You can return unworn jallabiyas with tags attached within 14 days of delivery. Perfumes can only be returned if the outer cellophane seal is unbroken, for hygiene reasons. Email concierge@absandamdo.co.uk to start a return.",
+        a: `You can return unworn jallabiyas with tags attached within 14 days of delivery. Perfumes can only be returned if the outer cellophane seal is unbroken, for hygiene reasons. Email ${STORE.email} to start a return.`,
       },
       {
         q: "Do you ship outside the UK?",
-        a: "The website currently accepts UK orders only. For international delivery, email concierge@absandamdo.co.uk with the items you want and your address, and our team will arrange a tracked quote.",
+        a: `The website currently accepts UK orders only. For international delivery, email ${STORE.email} with the items you want and your address, and our team will arrange a tracked quote.`,
       },
       {
         q: "Do you offer personal styling or bridal orders?",
-        a: "Yes. Our stylists can help you choose coordinating jallabiyas, sizes and gift sets for weddings, Eid or special occasions. Use the chat widget and select Talk to a person, or email concierge@absandamdo.co.uk.",
+        a: `Yes. Our stylists can help you choose coordinating jallabiyas, sizes and gift sets for weddings, Eid or special occasions. Use the chat widget and select Talk to a person, or email ${STORE.email}.`,
       },
     ],
     chatCta: true,
@@ -235,9 +235,9 @@ export const INFO_PAGES: InfoPage[] = [
         heading: "Talk to us",
         bullets: [
           "Live chat — use the chat button at the bottom right of any page. Our assistant answers instantly, and you can ask for a person at any time.",
-          "Email — concierge@absandamdo.co.uk. We reply within one working day.",
-          "Phone — +44 (0)20 7946 0826, Monday to Saturday, 9:00–18:00 GMT.",
-          "Studio — Mayfair, London. Visits are by appointment only.",
+          `Email — ${STORE.email}. We reply within one working day.`,
+          `Phone — ${STORE.phone}, Monday to Saturday, 9:00–18:00 GMT.`,
+          `Studio — ${STORE.address}. Visits are by appointment only.`,
         ],
         paragraphs: [
           "For order questions, please have your AMDO- order number ready. For returns, include your order number and a short description of the issue.",
@@ -272,7 +272,7 @@ export const INFO_PAGES: InfoPage[] = [
       {
         heading: "Your rights",
         paragraphs: [
-          "You may ask for a copy of the personal information we hold about you, ask us to correct it, or ask us to delete it where we no longer need it. Email concierge@absandamdo.co.uk and we will respond within 30 days.",
+          `You may ask for a copy of the personal information we hold about you, ask us to correct it, or ask us to delete it where we no longer need it. Email ${STORE.email} and we will respond within 30 days.`,
         ],
       },
     ],
@@ -306,7 +306,7 @@ export const INFO_PAGES: InfoPage[] = [
       {
         heading: "Intellectual property and contact",
         paragraphs: [
-          "The ABS & AMDO name, logo, product photography, copy and site design belong to ABS & AMDO London and may not be reproduced without permission. These terms are governed by the laws of England and Wales. Questions can be sent to concierge@absandamdo.co.uk.",
+          `The ABS & AMDO name, logo, product photography, copy and site design belong to ABS & AMDO London and may not be reproduced without permission. These terms are governed by the laws of England and Wales. Questions can be sent to ${STORE.email}.`,
         ],
       },
     ],
@@ -316,3 +316,5 @@ export const INFO_PAGES: InfoPage[] = [
 export function getInfoPage(slug: string): InfoPage | undefined {
   return INFO_PAGES.find((p) => p.slug === slug);
 }
+import { STORE } from "./config";
+

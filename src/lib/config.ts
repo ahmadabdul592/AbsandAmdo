@@ -14,11 +14,12 @@ export const COUNTRIES = ["United Kingdom"] as const;
 export const STORE = {
   name: "ABS & AMDO London",
   shortName: "ABS & AMDO",
-  email: "concierge@absandamdo.co.uk",
-  phone: "+44 (0)20 7946 0826",
-  address: "Mayfair, London, United Kingdom",
+  email: "absandamdolondon@gmail.com",
+  phone: "07440 412082",
+  address: "Unit A, 44 Myrtle Street, E1 1EU",
+  whatsapp: "https://wa.me/447440412082",
   hours: "Monday – Saturday, 9:00 – 18:00 GMT",
-  instagram: "https://instagram.com",
+  instagram: "https://www.instagram.com/absandamdolondon?fqnt=OGtiYTUxYW1id3dy",
   tiktok: "https://tiktok.com",
 } as const;
 
