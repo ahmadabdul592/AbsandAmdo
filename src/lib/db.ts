@@ -8,6 +8,7 @@ import type {
   ChatSessionSummary,
   ChatStatus,
   Coupon,
+  CustomerAccount,
   DashboardStats,
   Order,
   OrderItem,
@@ -204,6 +205,14 @@ CREATE TABLE IF NOT EXISTS coupons (
 CREATE TABLE IF NOT EXISTS subscribers (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
   email TEXT NOT NULL UNIQUE,
+  created_at TEXT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS customer_accounts (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  name TEXT NOT NULL,
+  email TEXT NOT NULL UNIQUE,
+  password_hash TEXT NOT NULL,
   created_at TEXT NOT NULL
 );
 
@@ -924,6 +933,51 @@ export function getOrders(status?: string): OrderWithItems[] {
           .all()
   ) as Record<string, unknown>[];
   return rows.map((r) => withItems(mapOrder(r)));
+}
+
+export function getOrdersByEmail(email: string): OrderWithItems[] {
+  const db = getDb();
+  const rows = db
+    .prepare(
+      `SELECT ${ORDER_COLS} FROM orders
+       WHERE lower(email) = lower(?) ORDER BY created_at DESC`,
+    )
+    .all(email) as Record<string, unknown>[];
+  return rows.map((r) => withItems(mapOrder(r)));
+}
+
+export function getCustomerAccountByEmail(
+  email: string,
+): CustomerAccount | null {
+  const row = getDb()
+    .prepare(
+      `SELECT id, name, email, password_hash AS passwordHash,
+              created_at AS createdAt
+       FROM customer_accounts WHERE lower(email) = lower(?)`,
+    )
+    .get(email) as Record<string, unknown> | undefined;
+  if (!row) return null;
+  return {
+    id: Number(row.id),
+    name: String(row.name),
+    email: String(row.email),
+    passwordHash: String(row.passwordHash),
+    createdAt: String(row.createdAt),
+  };
+}
+
+export function createCustomerAccount(
+  name: string,
+  email: string,
+  passwordHash: string,
+): CustomerAccount {
+  const info = getDb()
+    .prepare(
+      `INSERT INTO customer_accounts (name, email, password_hash, created_at)
+       VALUES (?, ?, ?, ?)`,
+    )
+    .run(name, email, passwordHash, new Date().toISOString());
+  return getCustomerAccountByEmail(email)!;
 }
 
 export function getOrderByNumber(orderNumber: string): OrderWithItems | null {

@@ -15,8 +15,6 @@ export default function ProductCard({ product }: { product: Product }) {
     product.compareAtPrice && product.compareAtPrice > product.price
       ? product.compareAtPrice
       : null;
-  const hoverImage = product.gallery.find((g) => g !== product.image);
-
   return (
     <article className="product-card">
       <div className="product-card-media">
@@ -31,15 +29,6 @@ export default function ProductCard({ product }: { product: Product }) {
             className="product-card-img"
             loading="lazy"
           />
-          {hoverImage && (
-            <img
-              src={hoverImage}
-              alt=""
-              aria-hidden="true"
-              className="product-card-img product-card-img--alt"
-              loading="lazy"
-            />
-          )}
         </Link>
 
         {product.badge && <span className="product-badge">{product.badge}</span>}

@@ -85,6 +85,14 @@ export interface OrderWithItems extends Order {
   items: OrderItem[];
 }
 
+export interface CustomerAccount {
+  id: number;
+  name: string;
+  email: string;
+  passwordHash: string;
+  createdAt: string;
+}
+
 export type ChatStatus = "bot" | "waiting" | "live" | "closed";
 export type ChatSender = "customer" | "bot" | "agent" | "system";
 

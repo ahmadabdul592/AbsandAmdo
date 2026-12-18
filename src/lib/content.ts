@@ -199,7 +199,7 @@ export const INFO_PAGES: InfoPage[] = [
       },
       {
         q: "How do I track my order?",
-        a: "Go to the Track Order page and enter your AMDO- order number and the email address you used at checkout. You will see your order status, items and total. If you ordered as a guest, the same page works — there is no need to create an account.",
+        a: "Sign in to your ABS & AMDO account to see every order placed with your email address. You can also use the Track Order page with your AMDO- order number and checkout email.",
       },
       {
         q: "Do you have a size guide?",

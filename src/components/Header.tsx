@@ -61,16 +61,6 @@ export default function Header() {
 
   return (
     <header className="site-header">
-      <div className="announce">
-        <div className="container-wide announce-inner">
-          <span>Complimentary UK delivery on orders over £150</span>
-          <span className="announce-mid">Hand-finished in small batches</span>
-          <span>
-            First order? Use <strong>WELCOME10</strong>
-          </span>
-        </div>
-      </div>
-
       <div className="nav-bar container-wide">
         <button
           className="icon-btn nav-burger"
@@ -101,9 +91,9 @@ export default function Header() {
             <SearchIcon size={20} />
           </button>
           <Link
-            href="/track"
+            href="/account"
             className="icon-btn nav-action-track"
-            aria-label="Track your order"
+            aria-label="Your account"
           >
             <UserIcon size={20} />
           </Link>
@@ -198,6 +188,9 @@ export default function Header() {
               </Link>
             </nav>
             <div className="mobile-menu-foot">
+              <Link href="/account" className="btn btn--gold btn--block">
+                My account
+              </Link>
               <Link href="/track" className="btn btn--dark btn--block">
                 Track your order
               </Link>

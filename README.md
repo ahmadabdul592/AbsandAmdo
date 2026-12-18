@@ -6,6 +6,7 @@ Luxury ecommerce storefront for **ABS & AMDO London** — perfumes and hand-fini
 
 - Next.js 15 (App Router), React 19, TypeScript
 - SQLite via `better-sqlite3` (database auto-created and seeded on first run)
+- Customer account authentication for checkout and order history
 - Custom CSS in `src/app/globals.css` (no UI framework)
 - Stripe Checkout (optional) or a built-in labelled test gateway
 
@@ -22,6 +23,7 @@ Open http://localhost:3000.
 | Area | URL | Credentials |
 | --- | --- | --- |
 | Storefront | `/` | — |
+| Customer account | `/account` | Create an account or sign in |
 | Admin portal | `/admin/login` | password `amdo-admin` (default; set `ADMIN_PASSWORD` to change) |
 | Order tracking | `/track` | demo: order `AMDO-1002`, email `omar.sheikh@example.com` |
 
@@ -29,6 +31,13 @@ Open http://localhost:3000.
 
 - **Test gateway (default):** when `STRIPE_SECRET_KEY` is empty, checkout redirects to a hosted-style demo payment page at `/checkout/pay/[orderNumber]`. It is clearly marked **TEST MODE**, takes no real money, and is prefilled with demo card `4242 4242 4242 4242`, expiry `12/34`, CVC `123`.
 - **Stripe:** set `STRIPE_SECRET_KEY` (and `NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY`, `NEXT_PUBLIC_SITE_URL`) in `.env` to use Stripe Checkout. Configure a webhook to `POST /api/webhooks/stripe` for `checkout.session.completed` and set `STRIPE_WEBHOOK_SECRET`. For local testing: `stripe listen --forward-to localhost:3000/api/webhooks/stripe`.
+
+## Customer accounts
+
+- Checkout requires a customer account.
+- Customer passwords are hashed with `scrypt`.
+- Signed customer sessions are stored in an HTTP-only cookie.
+- The `/account` page lists orders belonging to the signed-in customer email.
 
 ## Admin portal
 
@@ -44,7 +53,7 @@ The chat widget answers product, sizing, delivery, returns, coupon and order que
 
 ## Data model
 
-The database is SQLite, created by `src/lib/db.ts` at `data/amdo.db`. A plain SQL dump of the tables and indexes is in [`schema.sql`](schema.sql). It has 7 tables:
+The database is SQLite, created by `src/lib/db.ts` at `data/amdo.db`. A plain SQL dump of the tables and indexes is in [`schema.sql`](schema.sql). It has 8 tables:
 
 | Table | Holds | Key points |
 | --- | --- | --- |
@@ -53,6 +62,7 @@ The database is SQLite, created by `src/lib/db.ts` at `data/amdo.db`. A plain SQ
 | `order_items` | Lines of each order | `order_id` points to `orders.id`. `name`, `variant`, `price` and `image` are copied at purchase time, so later product edits do not change old orders. |
 | `coupons` | Discount codes | `code` is the primary key. `percent` is the discount, `min_spend` the minimum basket in pence, `active` a 0/1 flag. |
 | `subscribers` | Newsletter sign-ups | `email` is unique. |
+| `customer_accounts` | Customer sign-in accounts | Stores a salted `scrypt` password hash and account email. |
 | `chat_sessions` | Support chats | `visitor_id` is unique per browser. `status` is `bot`, `waiting`, `live` or `closed`. |
 | `chat_messages` | Messages in a chat | `session_id` points to `chat_sessions.id`. `sender` is `customer`, `bot`, `agent` or `system`. |
 

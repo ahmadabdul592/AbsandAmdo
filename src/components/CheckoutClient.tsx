@@ -44,14 +44,20 @@ export default function CheckoutClient({
   cancelled,
   countries,
   shipping,
+  account,
 }: {
   stripe: boolean;
   cancelled: boolean;
   countries: string[];
   shipping: { standard: number; express: number; freeThreshold: number };
+  account: { name: string; email: string };
 }) {
   const { cart, cartSubtotal, cartCount, hydrated } = useStore();
-  const [form, setForm] = useState<FormState>(INITIAL_FORM);
+  const [form, setForm] = useState<FormState>({
+    ...INITIAL_FORM,
+    name: account.name,
+    email: account.email,
+  });
   const [shippingMethod, setShippingMethod] = useState<"standard" | "express">("standard");
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [serverError, setServerError] = useState("");
@@ -261,7 +267,7 @@ export default function CheckoutClient({
                       type="email"
                       autoComplete="email"
                       value={form.email}
-                      onChange={(e) => set("email", e.target.value)}
+                      readOnly
                       placeholder="you@example.com"
                     />
                     {errors.email && <span className="field-error">{errors.email}</span>}

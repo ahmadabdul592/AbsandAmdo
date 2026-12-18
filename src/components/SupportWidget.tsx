@@ -1,7 +1,15 @@
 "use client";
 
 import Link from "next/link";
-import { useCallback, useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
+import {
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+  type FormEvent,
+  type KeyboardEvent,
+  type ReactNode,
+} from "react";
 import {
   ArrowRightIcon,
   ChatIcon,
@@ -43,6 +51,7 @@ export default function SupportWidget() {
   const [input, setInput] = useState("");
   const [sending, setSending] = useState(false);
   const [typing, setTyping] = useState(false);
+  const [handoffSuggested, setHandoffSuggested] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
   const visitorIdRef = useRef("");
@@ -160,6 +169,7 @@ export default function SupportWidget() {
     const vid = visitorIdRef.current;
     if (!text || sending || !vid) return;
     setError(null);
+    setHandoffSuggested(false);
     setInput("");
     setSending(true);
     const tempId = -Date.now();
@@ -182,6 +192,7 @@ export default function SupportWidget() {
       if (!res.ok) throw new Error(data.error || "Message could not be sent.");
       setSession(data.session);
       storeMessages(data.messages || []);
+      setHandoffSuggested(Boolean(data.suggestHandoff));
       setTyping(false);
     } catch (err) {
       setTyping(false);
@@ -195,6 +206,13 @@ export default function SupportWidget() {
   const submitInput = (e: FormEvent) => {
     e.preventDefault();
     void sendMessage();
+  };
+
+  const onInputKeyDown = (e: KeyboardEvent<HTMLInputElement>) => {
+    if (e.key === "Enter" && !e.shiftKey) {
+      e.preventDefault();
+      void sendMessage();
+    }
   };
 
   const renderBody = (body: string): ReactNode[] => {
@@ -369,6 +387,18 @@ export default function SupportWidget() {
                   <ArrowRightIcon size={13} />
                 </a>
               )}
+              {handoffSuggested && status === "bot" && (
+                <a
+                  className="chat-human-link"
+                  href={STORE.whatsapp}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <span className="chat-human-dot" />
+                  Chat with a human on WhatsApp
+                  <ArrowRightIcon size={13} />
+                </a>
+              )}
               {status === "waiting" && (
                 <div className="chat-queue-note">
                   You are in the queue. A stylist will reply here shortly — feel free to add details below.
@@ -386,6 +416,7 @@ export default function SupportWidget() {
                   type="text"
                   value={input}
                   onChange={(e) => setInput(e.target.value)}
+                  onKeyDown={onInputKeyDown}
                   placeholder={
                     status === "live" || status === "waiting"
                       ? "Write a message to our team…"

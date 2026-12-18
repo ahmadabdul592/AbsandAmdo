@@ -8,6 +8,7 @@ import {
   getProductById,
 } from "@/lib/db";
 import { createStripeCheckoutSession, stripeEnabled } from "@/lib/stripe";
+import { getCustomerSessionEmail } from "@/lib/customerAuth";
 import type { ShippingMethod } from "@/lib/types";
 
 interface RawItem {
@@ -50,6 +51,13 @@ export async function POST(req: Request) {
   }
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(customer.email)) {
     return NextResponse.json({ error: "Enter a valid email address." }, { status: 400 });
+  }
+  const sessionEmail = await getCustomerSessionEmail();
+  if (!sessionEmail || sessionEmail !== customer.email) {
+    return NextResponse.json(
+      { error: "Sign in to your account before checkout." },
+      { status: 401 },
+    );
   }
   if (!customer.address1 || !customer.city || !customer.postcode) {
     return NextResponse.json(

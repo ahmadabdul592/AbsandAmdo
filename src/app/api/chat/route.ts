@@ -96,11 +96,18 @@ export async function POST(req: Request) {
     if (session.status === "bot") {
       const result = generateBotReply(text);
       addMessage(session.id, "bot", result.reply);
+      touch(session.id);
+      return NextResponse.json({
+        session: getChatSession(session.id),
+        messages: getChatMessages(session.id),
+        suggestHandoff: result.suggestHandoff,
+      });
     }
     touch(session.id);
     return NextResponse.json({
       session: getChatSession(session.id),
       messages: getChatMessages(session.id),
+      suggestHandoff: false,
     });
   }
 

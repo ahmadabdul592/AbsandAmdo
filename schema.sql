@@ -76,6 +76,14 @@ CREATE TABLE subscribers (
   created_at TEXT NOT NULL
 );
 
+CREATE TABLE customer_accounts (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  name TEXT NOT NULL,
+  email TEXT NOT NULL UNIQUE,
+  password_hash TEXT NOT NULL,
+  created_at TEXT NOT NOT NULL
+);
+
 CREATE TABLE chat_sessions (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
   visitor_id TEXT NOT NULL UNIQUE,

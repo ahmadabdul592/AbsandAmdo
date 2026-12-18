@@ -39,6 +39,18 @@ export function SearchIcon(p: IconProps) {
   );
 }
 
+export function GoogleIcon(p: IconProps) {
+  return (
+    <Svg {...p}>
+      <path d="M21 12.2c0-.7-.1-1.4-.2-2H12v3.8h5.1a4.4 4.4 0 0 1-1.9 2.9v2.5h3.1c1.8-1.7 2.7-4.1 2.7-7.2Z" />
+      <path d="M12 21c2.6 0 4.8-.9 6.3-2.3l-3.1-2.5c-.9.6-2 1-3.2 1-2.5 0-4.6-1.7-5.3-3.9H3.5v2.6A9 9 0 0 0 12 21Z" />
+      <path d="M6.7 13.3A5.4 5.4 0 0 1 6.4 12c0-.5.1-.9.3-1.3V8.1H3.5A9 9 0 0 0 3 12c0 1.4.3 2.7.5 3.9l3.2-2.6Z" />
+      <path d="M12 6.8c1.4 0 2.7.5 3.7 1.5l2.8-2.8A9 9 0 0 0 3.5 8.1l3.2 2.6C7.4 8.5 9.5 6.8 12 6.8Z" />
+    </Svg>
+  );
+}
+
+
 export function InstagramIcon(p: IconProps) {
   return (
     <Svg {...p}>
